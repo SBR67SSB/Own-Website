@@ -21,6 +21,12 @@
         <div class="story-choices"><button class="story-choice" type="button" data-choice data-next="ending" data-set="example=chosen">Make a choice <span aria-hidden="true">↗</span></button><a class="story-choice" data-choice href="../index.html#stories" data-set="example=shared">Go back to the story index <span aria-hidden="true">↗</span></a></div>
       </section>
       <section class="story-node" data-story-node="ending" hidden aria-live="polite" tabindex="-1"><p>Write what happens after the choice here.</p><div class="story-choices"><button class="story-choice" type="button" data-choice data-next="opening">Read it again <span aria-hidden="true">↻</span></button></div></section>
+      <section class="live-story" data-live-story aria-labelledby="live-title">
+        <div class="live-heading"><p class="live-kicker">OPTIONAL · LIVE AI STORY</p><h2 id="live-title">Let the story answer back</h2><p>Take a new branch from the scene you are reading. Each choice can leave a trace in the other story.</p></div>
+        <p class="live-status" data-live-status role="status" aria-live="polite"></p>
+        <div class="live-scene" data-live-scene hidden><p class="live-text" data-live-text></p><div class="story-choices live-choices" data-live-choices></div></div>
+        <div class="live-actions"><button class="live-start" type="button" data-live-start>Begin a live continuation</button><button type="button" class="live-reset" data-live-reset>Clear live thread</button></div>
+      </section>
       <div class="story-tools"><button type="button" class="story-reset" data-story-reset>Reset choices <span aria-hidden="true">↻</span></button></div>
       <footer class="story-end"><span>—</span><a href="../index.html#stories">More stories <span>↗</span></a></footer>
     </article>

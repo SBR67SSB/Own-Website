@@ -223,4 +223,22 @@ html[data-theme="light"][data-scene="dusk"] .moon-shadow { background:#663f48; }
 .story-reset { padding:6px 0; border:0; background:transparent; color:var(--quiet); font:9px var(--mono); cursor:pointer; }
 .story-reset:hover { color:var(--accent-strong); }
 .story-reset span { margin-left:5px; }
+.live-story { max-width:660px; position:relative; z-index:2; margin:46px auto 0; padding:24px 0 0; border-top:1px solid var(--line); }
+.live-heading { max-width:540px; }
+.live-kicker { margin:0 0 11px; color:var(--accent); font:9px var(--mono); letter-spacing:.11em; }
+.live-heading h2 { margin:0 0 7px; color:var(--ink); font-size:20px; font-weight:500; letter-spacing:-.045em; }
+.live-heading>p:last-child { margin:0; color:var(--muted); font-size:12px; line-height:1.7; }
+.live-status { min-height:15px; margin:20px 0 0; color:var(--quiet); font:9px var(--mono); letter-spacing:.045em; }
+.live-scene[hidden] { display:none; }
+.live-text { margin:0; color:var(--ink); font-family:Georgia,'Times New Roman',serif; font-size:16px; line-height:1.9; white-space:pre-line; }
+.live-choices { margin-top:18px; }
+.live-choice { width:100%; }
+.live-choice>span:first-child { color:var(--ink); font:12px var(--sans); }
+.live-actions { display:flex; align-items:center; gap:16px; margin-top:15px; }
+.live-start { min-height:38px; padding:8px 12px; border:1px solid color-mix(in srgb,var(--accent) 56%,var(--line)); border-radius:2px; background:color-mix(in srgb,var(--accent) 8%,var(--surface)); color:var(--accent-strong); font:9px var(--mono); letter-spacing:.045em; cursor:pointer; transition:background .2s,border-color .2s; }
+.live-start:hover { border-color:var(--accent-strong); background:color-mix(in srgb,var(--accent) 14%,var(--surface)); }
+.live-start:disabled { opacity:.65; cursor:wait; }
+.live-reset { padding:7px 0; border:0; background:transparent; color:var(--quiet); font:9px var(--mono); cursor:pointer; }
+.live-reset:hover { color:var(--accent-strong); }
+.live-story.is-loading .live-kicker:after { content:' ·'; animation:eq .75s ease-in-out infinite alternate; }
 @media(max-width:520px) { .story-progress { margin-top:22px; font-size:8px; } .story-node { margin-top:16px; padding-top:17px; } .story-node>p { font-size:16px; } .story-choices { margin-top:18px; gap:7px; } .story-choice { font-size:11px; } }

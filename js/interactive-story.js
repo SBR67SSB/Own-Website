@@ -1,13 +1,17 @@
 const storageKey = 'sbr67-interactive-story-v1';
 
-function loadWorld() {
+export function loadStoryWorld() {
   try {
     const value = JSON.parse(localStorage.getItem(storageKey) || '{}');
-    return { flags: value.flags && typeof value.flags === 'object' ? value.flags : {}, progress: value.progress && typeof value.progress === 'object' ? value.progress : {} };
-  } catch { return { flags: {}, progress: {} }; }
+    return { flags: value.flags && typeof value.flags === 'object' ? value.flags : {}, progress: value.progress && typeof value.progress === 'object' ? value.progress : {}, live: value.live && typeof value.live === 'object' ? value.live : {} };
+  } catch { return { flags: {}, progress: {}, live: {} }; }
 }
-function saveWorld(world) {
-  try { localStorage.setItem(storageKey, JSON.stringify(world)); return true; } catch { return false; }
+export function saveStoryWorld(world) {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(world));
+    window.dispatchEvent(new CustomEvent('storyworld:changed'));
+    return true;
+  } catch { return false; }
 }
 function parsePairs(value = '') {
   return value.split(';').map((pair) => pair.trim()).filter(Boolean).map((pair) => {
@@ -26,12 +30,15 @@ export function initInteractiveStory() {
   const startNode = story.dataset.startNode;
   const nodes = [...story.querySelectorAll('[data-story-node]')];
   const progress = document.querySelector('#story-progress');
-  let world = loadWorld();
+  let world = loadStoryWorld();
   let currentNode = nodes.some((node) => node.dataset.storyNode === world.progress[storyId]) ? world.progress[storyId] : startNode;
 
   function save() {
     world.progress[storyId] = currentNode;
-    const ok = saveWorld(world);
+    const latest = loadStoryWorld();
+    world.flags = latest.flags;
+    world.live = latest.live;
+    const ok = saveStoryWorld(world);
     if (progress) progress.textContent = ok ? 'Choices saved in this browser · they may open paths in other stories.' : 'Progress could not be saved in this browser.';
   }
   function updateLocks() {
@@ -46,6 +53,10 @@ export function initInteractiveStory() {
       }
     });
   }
+  window.addEventListener('storyworld:changed', () => {
+    world = loadStoryWorld();
+    updateLocks();
+  });
   function render(nodeId, moveFocus = false) {
     const target = nodes.find((node) => node.dataset.storyNode === nodeId) || nodes.find((node) => node.dataset.storyNode === startNode);
     if (!target) return;
@@ -57,7 +68,7 @@ export function initInteractiveStory() {
   function applyChoice(choice) {
     for (const [key, value] of parsePairs(choice.dataset.set)) world.flags[key] = value;
     for (const [key] of parsePairs(choice.dataset.clear)) delete world.flags[key];
-    saveWorld(world);
+    saveStoryWorld(world);
   }
 
   story.querySelectorAll('[data-choice]').forEach((choice) => {
@@ -72,8 +83,9 @@ export function initInteractiveStory() {
   });
   story.querySelector('[data-story-reset]')?.addEventListener('click', () => {
     if (!window.confirm('Reset saved choices for every story on this device?')) return;
-    world = { flags: {}, progress: {} };
-    saveWorld(world);
+    world = { flags: {}, progress: {}, live: {} };
+    saveStoryWorld(world);
+    window.dispatchEvent(new CustomEvent('storyworld:reset'));
     render(startNode, true);
   });
 

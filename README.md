@@ -27,3 +27,13 @@ The home page synthesizes a quiet pad and filtered noise with the Web Audio API 
 ## Deployment
 
 Upload the current site files to GitHub and commit. Vercel will redeploy from the connected repository. The Open Graph image uses `/og-image.png`; for fully portable social previews, replace that path in the meta tags with the full production URL once your Vercel domain is settled.
+
+## Live AI continuations
+
+Each interactive story page now has an optional **Live AI Story** panel. Press **Begin a live continuation**, then choose what happens next. The generated thread is saved in that visitor's browser and can set a small set of shared flags used by the existing stories. **Clear live thread** removes only that generated branch; **Reset choices** clears the whole shared story world.
+
+The browser sends story context to `api/continue-story.js`, which calls the OpenAI Responses API. The API key stays in Vercel's server environment and is never included in the page. Set `OPENAI_API_KEY` in the Vercel project settings for the deployment environment, then redeploy. Do not add the key to a file or commit it to GitHub. This uses metered API calls. The function limits request size and output, plus a best-effort per-IP limit on each warm function instance; that in-memory limit is not a durable global quota.
+
+To enable this on a new story page, copy the Live AI Story `<section>` from `stories/_template.html`. Keep its `data-live-*` attributes. The page also needs a unique `data-story-id`; the backend currently accepts `last-light` and `lantern-room`, so add a new ID to the allowlist in `api/continue-story.js` if you add another story. Shared AI flags are deliberately limited there to the existing Platform Nine / Lantern Room story world.
+
+When ready, upload the changed files and the new `api/` directory to the connected GitHub repository and commit them. Vercel will deploy the function with the static site. If you already added the key before the function existed, it should be available after this deployment; environment variable changes made later need another deployment.
