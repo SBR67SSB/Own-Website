@@ -157,7 +157,7 @@ export function spawnPetals(x = window.innerWidth / 2, y = window.innerHeight / 
 
 function initBackgroundPetals() {
   document.addEventListener('click', (event) => {
-    if (event.target.closest('a,button,input,textarea,select,form,.guestbook,.link-list,.scrapbook-grid,.terminal-panel')) return;
+    if (event.target.closest('a,button,input,textarea,select,form,.terminal-panel')) return;
     if (event.target.closest('.hero,.page-banner,body')) spawnPetals(event.clientX, event.clientY, 8);
   });
 }
