@@ -7,8 +7,9 @@ A responsive, static three-page site in a lo-fi night-sakura style. It uses plai
 - `index.html` — home, soundscape, moon, stars, scene switcher, and hidden console.
 - `links.html` — editable link rows.
 - `archive.html` — scrapbook cards, a `/now` snapshot, and local guestbook.
+- `games.html` — Sakura Catch and Moon Match.
 - `styles.css` — shared responsive visual system.
-- `script.js` and `js/` — small modules for theme, atmosphere, audio, interactions, and guestbook behavior.
+- `script.js` and `js/` — small modules for theme, atmosphere, audio, interactions, guestbook, and games.
 - `404.html`, `favicon.svg`, and `og-image.png` — not-found page and sharing assets.
 
 ## Ambient audio
