@@ -4,8 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1018">
-  <meta name="description" content="SBR67 — a small corner of the internet.">
-  <title>SBR67</title>
+  <meta name="description" content="SBR67 — a small corner of the internet, under a moonlit sky.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SBR67 — 月夜 • SAKURA">
+  <meta property="og:description" content="A small corner of the internet, under a moonlit sky.">
+  <meta property="og:image" content="/og-image.png">
+  <meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="SBR67 under a moonlit night sky with sakura petals">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SBR67 — 月夜 • SAKURA">
+  <meta name="twitter:description" content="A small corner of the internet, under a moonlit sky.">
+  <meta name="twitter:image" content="/og-image.png">
+  <title>SBR67 — 月夜 • SAKURA</title>
+  <script>try{document.documentElement.dataset.theme=localStorage.getItem('sbr67-theme')||'dark';document.documentElement.dataset.scene=localStorage.getItem('sbr67-scene')||'sakura'}catch{document.documentElement.dataset.theme='dark';document.documentElement.dataset.scene='sakura'}</script>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -15,22 +28,29 @@
   <header class="site-header wrap">
     <a class="wordmark" href="index.html" aria-label="SBR67 home">SBR<span>67</span><i>✳</i></a>
     <nav aria-label="Main navigation">
-      <a href="index.html" aria-current="page">Home</a>
-      <a href="links.html">Links</a>
-      <a href="archive.html">Archive</a>
-      <a class="nav-contact" href="mailto:sbr67ssb@gmail.com">Email <span>↗</span></a>
+      <a href="index.html" aria-current="page">Home</a><a href="links.html">Links</a><a href="archive.html">Archive</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
+      <a class="nav-contact email-copy" href="mailto:sbr67ssb@gmail.com">Email <span>↗</span></a>
     </nav>
   </header>
   <main id="top">
     <section class="hero wrap" aria-label="SBR67">
-      <div class="hero-glow"></div><div class="moon" aria-hidden="true"></div><div class="sakura-field" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <canvas class="starfield" aria-hidden="true"></canvas>
+      <button class="moon" id="moon" type="button" aria-label="Moon phase" title="Moon phase"><span class="moon-shadow" aria-hidden="true"></span></button>
+      <div class="sakura-field" aria-hidden="true"></div>
       <span class="hero-mark">SBR67</span>
-      <span class="hero-index">月夜 <b>·</b> SAKURA</span>
+      <button class="scene-switch hero-index" id="scene-switch" type="button" aria-label="Change scene"><span id="scene-name">月夜 • SAKURA</span><b aria-hidden="true">↻</b></button>
       <span class="hero-bottom">A SMALL CORNER OF THE INTERNET</span>
-      <div class="ambient-control"><button id="ambient-toggle" type="button" disabled aria-label="Ambient audio unavailable">♫ <span id="ambient-label">AMBIENCE UNAVAILABLE</span></button><audio id="ambience" src="ambient.mp3" loop preload="none"></audio></div>
+      <div class="ambient-control"><button id="ambient-toggle" type="button" aria-pressed="false" aria-label="Start ambient soundscape"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="ambient-label">AMBIENCE OFF</span></button></div>
     </section>
   </main>
-  <footer class="footer wrap"><a class="wordmark" href="index.html">SBR<span>67</span><i>✳</i></a><a class="email" href="mailto:sbr67ssb@gmail.com">SBR67SSB@GMAIL.COM <span>↗</span></a><span class="copyright">© SBR67</span></footer>
-  <script src="script.js"></script>
+  <footer class="footer wrap">
+    <span class="clock" id="local-clock" aria-label="Local time in India">--:--:-- IST</span>
+    <a class="email email-copy" href="mailto:sbr67ssb@gmail.com">sbr67ssb@gmail.com <span>↗</span></a>
+    <span class="copyright">© SBR67</span>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

@@ -1,17 +1,26 @@
 # SBR67
 
-A responsive three-page site with a night-sakura visual theme and moving petals. It uses plain HTML, CSS, and a small script; open `index.html` in a browser to preview it.
+A responsive, static three-page site in a lo-fi night-sakura style. It uses plain HTML, CSS, and small JavaScript modules. There is no build step; Vercel serves the files directly.
 
-## Pages
+## Pages and files
 
-- `index.html` — Home
-- `links.html` — editable link rows
-- `archive.html` — editable archive entries
+- `index.html` — home, soundscape, moon, stars, scene switcher, and hidden console.
+- `links.html` — editable link rows.
+- `archive.html` — scrapbook cards, a `/now` snapshot, and local guestbook.
+- `styles.css` — shared responsive visual system.
+- `script.js` and `js/` — small modules for theme, atmosphere, audio, interactions, and guestbook behavior.
+- `404.html`, `favicon.svg`, and `og-image.png` — not-found page and sharing assets.
 
-Use the navigation at the top of each page. Add links in `links.html` and edit archive items in `archive.html`.
+## Ambient audio
 
-## Ambient music
+The home page synthesizes a quiet pad and filtered noise with the Web Audio API after the visitor presses **AMBIENCE OFF**. It makes no external audio request. Hover plucks only sound while ambience is enabled.
 
-The play control is user-triggered. Place the audio file at `ambient.mp3` beside `index.html` to enable it. The generated track could not be saved locally in a previous run, so the control remains disabled until that file is available.
+## Guestbook storage
 
-The email links point to `sbr67ssb@gmail.com`. Fonts load from Google Fonts when online and fall back to system fonts if unavailable.
+Guestbook entries are local to the visitor’s browser. The `guestbookStore` adapter in `js/guestbook.js` keeps storage reads and writes separate so it can later be replaced with Supabase or Firebase calls. Local entries do not sync between visitors.
+
+## Editing and deployment
+
+Change the placeholders directly in `links.html` and `archive.html`. Upload changed files and the whole `js/` folder to the GitHub repository; Vercel will redeploy after the commit.
+
+The Open Graph image uses `/og-image.png`. For fully portable social previews, replace that root-relative path in the meta tags with the full production URL once your Vercel domain is settled.
