@@ -1,3 +1,18 @@
+const sakuraField = document.querySelector('.sakura-field');
+if (sakuraField && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  for (let i = 0; i < 18; i++) {
+    const petal = document.createElement('i');
+    petal.className = 'sakura-petal';
+    petal.style.setProperty('--x', `${Math.random() * 100}%`);
+    petal.style.setProperty('--drift', `${Math.random() * 180 - 90}px`);
+    petal.style.setProperty('--duration', `${12 + Math.random() * 14}s`);
+    petal.style.setProperty('--delay', `${-Math.random() * 24}s`);
+    petal.style.setProperty('--scale', `${0.65 + Math.random() * 0.75}`);
+    petal.style.setProperty('--spin', `${Math.random() * 500 - 250}deg`);
+    sakuraField.append(petal);
+  }
+}
+
 const audio = document.querySelector('#ambience');
 const toggle = document.querySelector('#ambient-toggle');
 const label = document.querySelector('#ambient-label');
