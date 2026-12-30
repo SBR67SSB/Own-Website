@@ -1,13 +1,17 @@
 # SBR67
 
-A responsive one-page site with a night-sakura visual theme, moving petals, a softly breathing moon, and one Projects section. It uses plain HTML, CSS, and a small script; open `index.html` in a browser to preview it.
+A responsive three-page site with a night-sakura visual theme and moving petals. It uses plain HTML, CSS, and a small script; open `index.html` in a browser to preview it.
 
-## Add a project
+## Pages
 
-In `index.html`, copy one `<a class="project" ...>...</a>` row inside `.project-list`. Change its number and title, then replace `href="#"` with the project URL. Delete unused placeholder rows.
+- `index.html` — Home
+- `links.html` — editable link rows
+- `archive.html` — editable archive entries
+
+Use the navigation at the top of each page. Add links in `links.html` and edit archive items in `archive.html`.
 
 ## Ambient music
 
-The play control is user-triggered. Place the audio file at `ambient.mp3` beside `index.html` to enable it. The generated track could not be saved locally in the previous run, so the control remains disabled until that file is available.
+The play control is user-triggered. Place the audio file at `ambient.mp3` beside `index.html` to enable it. The generated track could not be saved locally in a previous run, so the control remains disabled until that file is available.
 
 The email links point to `sbr67ssb@gmail.com`. Fonts load from Google Fonts when online and fall back to system fonts if unavailable.
