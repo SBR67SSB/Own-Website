@@ -80,12 +80,12 @@ function getOutputText(payload) {
     .join('');
 }
 
-async function fetchGeminiWithRetry(url, options) {
+async function fetchGeminiWithRetry(url, options, maxAttempts = 2) {
   let result;
-  for (let attempt = 0; attempt < 3; attempt += 1) {
+  for (let attempt = 0; attempt < maxAttempts; attempt += 1) {
     result = await fetch(url, options);
-    if (result.status !== 503 || attempt === 2) return result;
-    await new Promise((resolve) => setTimeout(resolve, 700 * (2 ** attempt)));
+    if (result.status !== 503 || attempt === maxAttempts - 1) return result;
+    await new Promise((resolve) => setTimeout(resolve, 600 * (2 ** attempt)));
   }
   return result;
 }
@@ -120,10 +120,7 @@ export default async function handler(req, res) {
       choice: typeof turn.choice === 'string' ? turn.choice.slice(0, 160) : '',
     }));
 
-    const aiResponse = await fetchGeminiWithRetry('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent', {
-      method: 'POST',
-      headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' },
-      body: JSON.stringify({
+    const requestBody = {
         systemInstruction: {
           parts: [{ text: `You write a quiet, cinematic interactive story for a personal indie website. Continue the existing story in the same restrained, moody style. Keep scenes to 2–4 short paragraphs, grounded and evocative, with no graphic violence or sexual content. Respect the given history and flags, and make the worlds of “The Last Light at Platform Nine” and “The Lantern Room” feel interconnected. Offer 2–3 distinct, concrete choices. Each choice needs a short label and a one-sentence action description. Set only the known flags when the choice clearly earns them: silver-ticket=kept, lantern-note=found, lantern-seen=yes, station-visited=yes, station-remembered=yes. Clear flags only when the scene clearly removes that item/state. Most destinations should be stay; use last-light or lantern-room only when the choice naturally takes the reader to that existing story page. Never claim a flag is already set unless it appears in the supplied flags. Return only a JSON object matching the requested schema.` }],
         },
@@ -144,11 +141,22 @@ export default async function handler(req, res) {
           responseMimeType: 'application/json',
           responseJsonSchema: schema,
         },
-      }),
-    });
+      };
+    let aiResponse;
+    let modelUsed = '';
+    for (const model of ['gemini-3.8-flash', 'gemini-3.5-flash-lite']) {
+      modelUsed = model;
+      aiResponse = await fetchGeminiWithRetry(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST',
+        headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify(requestBody),
+      });
+      if (aiResponse.status !== 503) break;
+      if (model === 'gemini-3.8-flash') console.warn('Gemini primary model returned 503; trying Flash Lite fallback.');
+    }
     const payload = await aiResponse.json().catch(() => ({}));
     if (!aiResponse.ok) {
-      console.error('Gemini story request failed:', aiResponse.status, payload.error?.status || payload.error?.code || 'unknown', String(payload.error?.message || '').slice(0, 180));
+      console.error('Gemini story request failed:', modelUsed, aiResponse.status, payload.error?.status || payload.error?.code || 'unknown', String(payload.error?.message || '').slice(0, 180));
       if (aiResponse.status === 429) return res.status(429).json({ error: 'The Gemini free-tier limit may be reached. Try again later.' });
       if (aiResponse.status === 503) return res.status(503).json({ error: 'Gemini is temporarily overloaded. Wait a little, then try again.' });
       if (aiResponse.status === 401 || aiResponse.status === 403) return res.status(502).json({ error: 'Gemini did not accept the key or this project is not enabled for API access. Check GEMINI_API_KEY in Vercel and Google AI Studio.' });
