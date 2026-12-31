@@ -80,6 +80,16 @@ function getOutputText(payload) {
     .join('');
 }
 
+async function fetchGeminiWithRetry(url, options) {
+  let result;
+  for (let attempt = 0; attempt < 3; attempt += 1) {
+    result = await fetch(url, options);
+    if (result.status !== 503 || attempt === 2) return result;
+    await new Promise((resolve) => setTimeout(resolve, 700 * (2 ** attempt)));
+  }
+  return result;
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Use POST.' });
   const origin = req.headers.origin;
@@ -110,7 +120,7 @@ export default async function handler(req, res) {
       choice: typeof turn.choice === 'string' ? turn.choice.slice(0, 160) : '',
     }));
 
-    const aiResponse = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent', {
+    const aiResponse = await fetchGeminiWithRetry('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent', {
       method: 'POST',
       headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' },
       body: JSON.stringify({
@@ -138,8 +148,9 @@ export default async function handler(req, res) {
     });
     const payload = await aiResponse.json().catch(() => ({}));
     if (!aiResponse.ok) {
-      console.error('Gemini story request failed:', aiResponse.status, payload.error?.status || payload.error?.code || 'unknown');
+      console.error('Gemini story request failed:', aiResponse.status, payload.error?.status || payload.error?.code || 'unknown', String(payload.error?.message || '').slice(0, 180));
       if (aiResponse.status === 429) return res.status(429).json({ error: 'The Gemini free-tier limit may be reached. Try again later.' });
+      if (aiResponse.status === 503) return res.status(503).json({ error: 'Gemini is temporarily overloaded. Wait a little, then try again.' });
       if (aiResponse.status === 401 || aiResponse.status === 403) return res.status(502).json({ error: 'Gemini did not accept the key or this project is not enabled for API access. Check GEMINI_API_KEY in Vercel and Google AI Studio.' });
       return res.status(502).json({ error: 'The story could not continue right now. Try again in a moment.' });
     }
