@@ -18,8 +18,6 @@ const schema = {
     scene: { type: 'string' },
     choices: {
       type: 'array',
-      minItems: 2,
-      maxItems: 3,
       items: {
         type: 'object',
         additionalProperties: false,
@@ -29,7 +27,6 @@ const schema = {
           action: { type: 'string' },
           setFlags: {
             type: 'array',
-            maxItems: 2,
             items: {
               type: 'object',
               additionalProperties: false,
@@ -37,7 +34,7 @@ const schema = {
               properties: { key: { type: 'string' }, value: { type: 'string' } },
             },
           },
-          clearFlags: { type: 'array', maxItems: 2, items: { type: 'string' } },
+          clearFlags: { type: 'array', items: { type: 'string' } },
           destination: { type: 'string', enum: ['stay', 'last-light', 'lantern-room'] },
         },
       },
@@ -77,13 +74,10 @@ function cleanResult(value) {
 }
 
 function getOutputText(payload) {
-  if (typeof payload.output_text === 'string') return payload.output_text;
-  for (const item of payload.output || []) {
-    for (const part of item.content || []) {
-      if (part.type === 'output_text' && typeof part.text === 'string') return part.text;
-    }
-  }
-  return '';
+  return (payload.candidates?.[0]?.content?.parts || [])
+    .filter((part) => typeof part.text === 'string')
+    .map((part) => part.text)
+    .join('');
 }
 
 export default async function handler(req, res) {
@@ -94,7 +88,7 @@ export default async function handler(req, res) {
 
   const ip = String(req.headers['x-forwarded-for'] || req.socket?.remoteAddress || 'unknown').split(',')[0].trim();
   if (!allowRequest(ip)) return res.status(429).json({ error: 'A short pause is needed before the next story turn.' });
-  if (!process.env.OPENAI_API_KEY) return res.status(503).json({ error: 'The story key is not configured on the server yet.' });
+  if (!process.env.GEMINI_API_KEY) return res.status(503).json({ error: 'The Gemini key is not configured on the server yet.' });
 
   try {
     const raw = typeof req.body === 'string' ? req.body : JSON.stringify(req.body || {});
@@ -116,29 +110,37 @@ export default async function handler(req, res) {
       choice: typeof turn.choice === 'string' ? turn.choice.slice(0, 160) : '',
     }));
 
-    const aiResponse = await fetch('https://api.openai.com/v1/responses', {
+    const aiResponse = await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent', {
       method: 'POST',
-      headers: { authorization: `Bearer ${process.env.OPENAI_API_KEY}`, 'content-type': 'application/json' },
+      headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' },
       body: JSON.stringify({
-        model: 'gpt-6-luna',
-        reasoning: { effort: 'none' },
-        max_output_tokens: 650,
-        instructions: `You write a quiet, cinematic interactive story for a personal indie website. Continue the existing story in the same restrained, moody style. Keep scenes to 2–4 short paragraphs, grounded and evocative, with no graphic violence or sexual content. Respect the given history and flags, and make the worlds of “The Last Light at Platform Nine” and “The Lantern Room” feel interconnected. Offer 2–3 distinct, concrete choices. Each choice needs a short label and a one-sentence action description. Set only the known flags when the choice clearly earns them: silver-ticket=kept, lantern-note=found, lantern-seen=yes, station-visited=yes, station-remembered=yes. Clear flags only when the scene clearly removes that item/state. Most destinations should be stay; use last-light or lantern-room only when the choice naturally takes the reader to that existing story page. Never claim a flag is already set unless it appears in the supplied flags. Return only the requested JSON.`,
-        input: JSON.stringify({
-          storyId,
-          title: input.title,
-          premise: input.premise,
-          currentScene: input.currentScene,
-          chosenAction: input.choice,
-          history,
-          knownSharedFlags: flags,
-        }),
-        text: { format: { type: 'json_schema', name: 'interactive_story_turn', strict: true, schema } },
+        systemInstruction: {
+          parts: [{ text: `You write a quiet, cinematic interactive story for a personal indie website. Continue the existing story in the same restrained, moody style. Keep scenes to 2–4 short paragraphs, grounded and evocative, with no graphic violence or sexual content. Respect the given history and flags, and make the worlds of “The Last Light at Platform Nine” and “The Lantern Room” feel interconnected. Offer 2–3 distinct, concrete choices. Each choice needs a short label and a one-sentence action description. Set only the known flags when the choice clearly earns them: silver-ticket=kept, lantern-note=found, lantern-seen=yes, station-visited=yes, station-remembered=yes. Clear flags only when the scene clearly removes that item/state. Most destinations should be stay; use last-light or lantern-room only when the choice naturally takes the reader to that existing story page. Never claim a flag is already set unless it appears in the supplied flags. Return only a JSON object matching the requested schema.` }],
+        },
+        contents: [{
+          role: 'user',
+          parts: [{ text: JSON.stringify({
+            storyId,
+            title: input.title,
+            premise: input.premise,
+            currentScene: input.currentScene,
+            chosenAction: input.choice,
+            history,
+            knownSharedFlags: flags,
+          }) }],
+        }],
+        generationConfig: {
+          maxOutputTokens: 650,
+          responseMimeType: 'application/json',
+          responseJsonSchema: schema,
+        },
       }),
     });
     const payload = await aiResponse.json().catch(() => ({}));
     if (!aiResponse.ok) {
-      console.error('Story model request failed:', aiResponse.status, payload.error?.code || payload.error?.type || 'unknown');
+      console.error('Gemini story request failed:', aiResponse.status, payload.error?.status || payload.error?.code || 'unknown');
+      if (aiResponse.status === 429) return res.status(429).json({ error: 'The Gemini free-tier limit may be reached. Try again later.' });
+      if (aiResponse.status === 401 || aiResponse.status === 403) return res.status(502).json({ error: 'Gemini did not accept the key or this project is not enabled for API access. Check GEMINI_API_KEY in Vercel and Google AI Studio.' });
       return res.status(502).json({ error: 'The story could not continue right now. Try again in a moment.' });
     }
     const text = getOutputText(payload);
@@ -148,7 +150,7 @@ export default async function handler(req, res) {
     if (!result) return res.status(502).json({ error: 'The story reply was incomplete. Try once more.' });
     return res.status(200).json(result);
   } catch (error) {
-    console.error('Story function error:', error?.message || 'unknown');
+    console.error('Gemini story function error:', error?.message || 'unknown');
     return res.status(500).json({ error: 'The story could not continue right now. Try again in a moment.' });
   }
 }
