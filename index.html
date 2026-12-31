@@ -4,59 +4,124 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0b1018">
-  <meta name="description" content="SBR67 — a small corner of the internet, under a moonlit sky.">
+  <meta name="description" content="Life in Borgao — a small shared world beneath a moonlit sky.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="SBR67 — 月夜 • SAKURA">
-  <meta property="og:description" content="A small corner of the internet, under a moonlit sky.">
+  <meta property="og:title" content="Life in Borgao — a world under the moon">
+  <meta property="og:description" content="Make a character, wander Borgao, and leave a note for whoever comes next.">
   <meta property="og:image" content="/og-image.png">
-  <meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="SBR67 under a moonlit night sky with sakura petals">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SBR67 — 月夜 • SAKURA">
-  <meta name="twitter:description" content="A small corner of the internet, under a moonlit sky.">
-  <meta name="twitter:image" content="/og-image.png">
-  <title>SBR67 — 月夜 • SAKURA</title>
+  <meta property="og:image:type" content="image/png"><meta property="og:image:alt" content="Borgao under a moonlit night sky with sakura petals">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Life in Borgao"><meta name="twitter:description" content="A small shared world beneath a moonlit sky."><meta name="twitter:image" content="/og-image.png">
+  <title>Life in Borgao</title>
   <script>try{document.documentElement.dataset.theme=localStorage.getItem('sbr67-theme')||'dark';document.documentElement.dataset.scene=localStorage.getItem('sbr67-scene')||'sakura'}catch{document.documentElement.dataset.theme='dark';document.documentElement.dataset.scene='sakura'}</script>
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <header class="site-header wrap">
-    <a class="wordmark" href="index.html" aria-label="SBR67 home">SBR<span>67</span><i>✳</i></a>
+    <a class="wordmark borgao-wordmark" href="#top" aria-label="Life in Borgao home">LIFE IN <span>BORGAO</span><i>✳</i></a>
     <nav aria-label="Main navigation">
-      <a href="index.html" aria-current="page">Home</a><a href="#stories">Stories</a>
+      <a href="#world" aria-current="page">World</a><a href="#map">Map</a><a href="#updates">Updates</a>
       <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to light mode"><span class="theme-icon" aria-hidden="true">☾</span><span class="theme-label">Dark</span></button>
       <a class="nav-contact email-copy" href="mailto:sbr67ssb@gmail.com">Email <span>↗</span></a>
     </nav>
   </header>
   <main id="top">
-    <section class="hero wrap" aria-label="SBR67">
-      <div class="hero-glow" aria-hidden="true"></div>
-      <canvas class="starfield" aria-hidden="true"></canvas>
+    <section class="hero borgao-hero wrap" aria-label="Life in Borgao">
+      <div class="hero-glow" aria-hidden="true"></div><canvas class="starfield" aria-hidden="true"></canvas>
       <button class="moon" id="moon" type="button" aria-label="Moon phase" title="Moon phase"><span class="moon-shadow" aria-hidden="true"></span></button>
       <div class="sakura-field" aria-hidden="true"></div>
-      <span class="hero-mark">SBR67</span>
+      <span class="hero-mark borgao-mark">LIFE IN<br><em>BORGAO</em></span>
       <button class="scene-switch hero-index" id="scene-switch" type="button" aria-label="Change scene"><span id="scene-name">月夜 • SAKURA</span><b aria-hidden="true">↻</b></button>
-      <span class="hero-bottom">A SMALL CORNER OF THE INTERNET</span>
+      <span class="hero-bottom">A WORLD THAT REMEMBERS</span>
       <div class="ambient-control"><button id="ambient-toggle" type="button" aria-pressed="false" aria-label="Start ambient soundscape"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span id="ambient-label">AMBIENCE OFF</span></button></div>
     </section>
-    <section class="stories wrap" id="stories" aria-labelledby="stories-title">
-      <div class="stories-heading"><span id="stories-title">STORIES / 物語</span><span>CHOICES CARRY BETWEEN PAGES</span></div>
-      <div class="story-list">
-        <a class="story-link" href="stories/last-light.html"><span class="story-link-date">01</span><span class="story-link-title">The Last Light at Platform Nine</span><span class="story-link-arrow" aria-hidden="true">↗</span></a>
-        <a class="story-link" href="stories/lantern-room.html"><span class="story-link-date">02</span><span class="story-link-title">The Lantern Room</span><span class="story-link-arrow" aria-hidden="true">↗</span></a>
-      </div>
+
+    <section class="borgao wrap" id="world" aria-labelledby="world-title">
+      <div class="world-heading"><div><p class="world-kicker">A SMALL SHARED UNIVERSE</p><h1 id="world-title">Somewhere to begin.</h1><p class="world-deck">Make a character, find your way around, and leave the world a little different.</p></div><span class="world-sigil" aria-hidden="true">月<br>島</span></div>
+
+      <section class="auth-shell" id="auth-shell" aria-labelledby="auth-title">
+        <div class="auth-copy"><span class="section-code">THE GATE / 01</span><h2 id="auth-title">Step into Borgao</h2><p>Your character and their little history will be here next time you return.</p><p class="auth-note">Your sign-in uses email and password. Only your character name and world activity appear to other players.</p></div>
+        <div class="auth-card">
+          <div class="auth-tabs" role="tablist" aria-label="Account access"><button type="button" class="auth-tab active" data-auth-mode="signin" role="tab" aria-selected="true">RETURNING</button><button type="button" class="auth-tab" data-auth-mode="signup" role="tab" aria-selected="false">NEW HERE</button></div>
+          <form id="signin-form" class="auth-form">
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+            <button class="primary-button" type="submit">Enter Borgao <span aria-hidden="true">↗</span></button>
+          </form>
+          <form id="signup-form" class="auth-form" hidden>
+            <label>Character name<input name="characterName" type="text" autocomplete="nickname" minlength="2" maxlength="24" required placeholder="What do they call you?"></label>
+            <label>First impression<select name="trait"><option value="curious">Curious</option><option value="dreamer">Dreamer</option><option value="maker">Maker</option><option value="quiet">Quiet observer</option></select></label>
+            <label>Email<input name="email" type="email" autocomplete="email" required></label>
+            <label>Password<input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+            <button class="primary-button" type="submit">Make a character <span aria-hidden="true">↗</span></button>
+          </form>
+          <p id="auth-message" class="form-message" role="status" aria-live="polite">Your next visit will find your character here.</p>
+        </div>
+      </section>
+
+      <section class="world-app" id="world-app" hidden aria-label="Borgao world">
+        <div class="world-toolbar"><div class="traveller-chip"><span class="traveller-orb" aria-hidden="true"></span><div><span class="micro-label">YOU ARE</span><strong id="character-name">Traveller</strong><span id="character-trait" class="trait-label">curious</span></div></div><div class="world-toolbar-actions"><button class="quiet-button" id="edit-character" type="button">Edit character</button><button class="quiet-button" id="signout-button" type="button">Leave Borgao</button></div></div>
+        <div id="profile-editor" class="profile-editor" hidden><form id="profile-form"><label>Character name<input name="characterName" type="text" minlength="2" maxlength="24" required></label><label>First impression<select name="trait"><option value="curious">Curious</option><option value="dreamer">Dreamer</option><option value="maker">Maker</option><option value="quiet">Quiet observer</option></select></label><button class="small-button" type="submit">Save character</button></form><p id="profile-message" class="form-message" role="status"></p></div>
+
+        <div class="world-layout">
+          <div class="world-main-column">
+            <section class="world-panel map-panel" id="map" aria-labelledby="map-title">
+              <div class="panel-heading"><div><span class="section-code">PLACES / 03</span><h2 id="map-title">The Borgao map</h2></div><span class="online-count" id="online-count">0 here now</span></div>
+              <div class="map-art" aria-label="Three connected places in Borgao">
+                <svg class="map-lines" viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true"><path d="M98 129 C176 33 239 45 300 86 S417 157 500 56"/><path d="M98 129 C235 166 377 163 500 56"/></svg>
+                <button type="button" class="map-place place-pier" data-location="moonwake-pier" aria-pressed="true"><span class="map-dot"></span><strong>Moonwake Pier</strong><small>where the tide keeps secrets</small></button>
+                <button type="button" class="map-place place-market" data-location="lantern-market" aria-pressed="false"><span class="map-dot"></span><strong>Lantern Market</strong><small>open after the last train</small></button>
+                <button type="button" class="map-place place-grove" data-location="paper-grove" aria-pressed="false"><span class="map-dot"></span><strong>Paper Grove</strong><small>notes travel farther here</small></button>
+              </div>
+              <p class="map-caption" id="location-caption">The water is dark glass. A small ferry waits with one lamp lit.</p>
+              <div class="location-people"><span class="micro-label">PASSING THROUGH</span><div id="online-players" class="online-players"><span class="quiet-copy">The paths are quiet for now.</span></div></div>
+              <details class="journal-box"><summary>Open my journal <span aria-hidden="true">↴</span></summary><ol id="journal-list"><li>Your first steps will gather here.</li></ol></details>
+            </section>
+
+            <section class="world-panel event-panel" aria-labelledby="event-title">
+              <div class="panel-heading"><div><span class="section-code">A SHARED REQUEST / 01</span><h2 id="event-title">Relight the signal lantern</h2></div><span id="event-status" class="panel-whisper">A small town project</span></div>
+              <p class="event-description">The old beacon at Moonwake Pier went dark. Leave one light for the next traveller; together, Borgao might see it glow again.</p>
+              <div class="event-progress-track" role="progressbar" aria-label="Signal lantern contributions" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><span id="event-progress-fill"></span></div>
+              <div class="event-footer"><span id="event-count">0 / 5 lights</span><button id="contribute-button" class="small-button" type="button">Leave your light</button></div>
+            </section>
+
+            <section class="world-panel npc-panel" aria-labelledby="npc-title">
+              <div class="panel-heading"><div><span class="section-code">PEOPLE / 03</span><h2 id="npc-title">Borgao’s familiar faces</h2></div><span class="panel-whisper">they remember you</span></div>
+              <div class="npc-grid">
+                <button class="npc-card selected" type="button" data-npc="aya"><span class="npc-symbol">あ</span><span><strong>Aya</strong><small>ferryperson · Moonwake Pier</small></span><b aria-hidden="true">↗</b></button>
+                <button class="npc-card" type="button" data-npc="sora"><span class="npc-symbol">空</span><span><strong>Sora</strong><small>lantern maker · Lantern Market</small></span><b aria-hidden="true">↗</b></button>
+                <button class="npc-card" type="button" data-npc="kumo"><span class="npc-symbol">雲</span><span><strong>Kumo</strong><small>note keeper · Paper Grove</small></span><b aria-hidden="true">↗</b></button>
+              </div>
+              <div class="npc-conversation" id="npc-conversation" aria-live="polite">
+                <div class="conversation-top"><span id="npc-presence">AYA / AT THE PIER</span><span class="bond-meter">BOND <b id="npc-bond">0</b> / 5</span></div>
+                <div id="npc-messages" class="npc-messages"><p class="conversation-hint">The lamp swings once in the salt wind.</p></div>
+                <div id="npc-choices" class="npc-choices"></div>
+                <p id="npc-status" class="npc-status" role="status" aria-live="polite">Choose a person to begin.</p>
+              </div>
+            </section>
+
+            <section class="world-panel leave-note-panel" aria-labelledby="note-title">
+              <div class="panel-heading"><div><span class="section-code">PLAYER TO PLAYER</span><h2 id="note-title">Leave a little sign</h2></div><span class="panel-whisper">seen by signed-in travellers</span></div>
+              <form id="note-form" class="note-form"><label class="visually-hidden" for="note-input">Write a short note to other players</label><textarea id="note-input" name="body" rows="2" maxlength="200" placeholder="A thought, a clue, or just that you were here…" required></textarea><div class="note-submit-row"><span id="note-count">0 / 200</span><button class="small-button" type="submit">Leave note <span aria-hidden="true">↗</span></button></div></form>
+              <p id="note-message" class="form-message" role="status" aria-live="polite"></p>
+            </section>
+          </div>
+
+          <aside class="world-panel updates-panel" id="updates" aria-labelledby="updates-title">
+            <div class="panel-heading updates-heading"><div><span class="section-code">THE WORLD MOVES</span><h2 id="updates-title">Recent traces</h2></div><span class="live-indicator"><i></i> LIVE</span></div>
+            <p class="updates-intro">Small things left by people passing through Borgao.</p>
+            <div class="update-feed" id="update-feed" role="feed" aria-live="polite"><p class="quiet-copy">Waiting for the first footprints…</p></div>
+            <button id="load-more-updates" class="feed-more" type="button" hidden>Older traces <span aria-hidden="true">↓</span></button>
+            <p class="feed-footnote">Updates appear here as people move around and leave notes.</p>
+          </aside>
+        </div>
+      </section>
     </section>
   </main>
-  <footer class="footer wrap">
-    <span class="clock" id="local-clock" aria-label="Local time in India">--:--:-- IST</span>
-    <a class="email email-copy" href="mailto:sbr67ssb@gmail.com">sbr67ssb@gmail.com <span>↗</span></a>
-    <span class="copyright">© SBR67</span>
-  </footer>
+  <footer class="footer wrap"><span class="clock" id="local-clock" aria-label="Local time in India">--:--:-- IST</span><a class="email email-copy" href="mailto:sbr67ssb@gmail.com">sbr67ssb@gmail.com <span>↗</span></a><span class="copyright">© Life in Borgao</span></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script type="module" src="script.js"></script>
 </body>

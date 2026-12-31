@@ -40,7 +40,7 @@ function terminalMarkup() {
   panel.setAttribute('role', 'dialog');
   panel.setAttribute('aria-modal', 'true');
   panel.setAttribute('aria-labelledby', 'terminal-title');
-  panel.innerHTML = '<div class="terminal-top"><span id="terminal-title">SBR67 / CONSOLE</span><button type="button" class="terminal-close" aria-label="Close console">×</button></div><div class="terminal-output" id="terminal-output" role="log" aria-live="polite">type <b>help</b> to see what is here.</div><form class="terminal-form"><label for="terminal-input">~</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Console command"><button type="submit" aria-label="Run command">↵</button></form>';
+  panel.innerHTML = '<div class="terminal-top"><span id="terminal-title">LIFE IN BORGAO / CONSOLE</span><button type="button" class="terminal-close" aria-label="Close console">×</button></div><div class="terminal-output" id="terminal-output" role="log" aria-live="polite">type <b>help</b> to see what is here.</div><form class="terminal-form"><label for="terminal-input">~</label><input id="terminal-input" autocomplete="off" spellcheck="false" aria-label="Console command"><button type="submit" aria-label="Run command">↵</button></form>';
   document.body.append(panel);
   return panel;
 }
@@ -76,7 +76,7 @@ function initTerminal() {
     addLine(`~ ${command}`);
     switch (command) {
       case 'help': addLine('help · whoami · theme · audio · petals · crt · clear · exit'); break;
-      case 'whoami': addLine('SBR67'); break;
+      case 'whoami': addLine('a traveller in Borgao'); break;
       case 'theme': addLine(`${window.sbr67Theme?.current().label || '月夜 • SAKURA'} / ${document.documentElement.dataset.theme} mode`); break;
       case 'audio': if (window.sbr67Audio) { await window.sbr67Audio.toggle(); addLine(window.sbr67Audio.isPlaying() ? 'ambient on' : 'ambient off'); } else addLine('audio is on the home page'); break;
       case 'petals': spawnPetals(window.innerWidth / 2, window.innerHeight * .45, 18); addLine('a small shower'); break;
